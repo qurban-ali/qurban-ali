@@ -436,6 +436,12 @@ section {
     line-height: 1.7;
 }
 
+.hero-devops-link {
+    color: #fdba74;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 .hero-ctas {
     display: flex;
     flex-wrap: wrap;
@@ -772,15 +778,23 @@ section {
 /* ==========================================================================
    SKILLS SECTION
    ========================================================================== */
+.skills-section {
+    --skills-navy: #101521;
+    --skills-slate: #1b2232;
+    --skills-border: #2b354a;
+    --skills-accent: #fb923c;
+    --skills-accent-text: #fdba74;
+}
+
 .stack-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 20px;
 }
 
 .stack-group {
-    background: var(--bg-card);
-    border: 1px solid var(--border-glow);
+    background: var(--skills-navy);
+    border: 1px solid var(--skills-border);
     border-radius: var(--border-radius-md);
     padding: 24px;
     box-shadow: var(--shadow-card);
@@ -790,6 +804,39 @@ section {
 
 .stack-group:hover {
     border-color: var(--border-glow-hover);
+}
+
+.stack-group-devops {
+    grid-column: 1 / -1;
+    scroll-margin-top: 100px;
+    border-color: rgba(251, 146, 60, 0.45);
+    background: linear-gradient(135deg, rgba(251, 146, 60, 0.10), transparent 60%), var(--skills-navy);
+}
+
+.stack-group-devops:hover {
+    border-color: var(--skills-accent);
+}
+
+.stack-group-devops .stack-group-title {
+    color: var(--skills-accent-text);
+    font-size: 1.2rem;
+}
+
+.devops-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+}
+
+.devops-area h4 {
+    font-size: 0.95rem;
+    color: var(--skills-accent-text);
+}
+
+.devops-area p {
+    margin: 6px 0 12px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
 }
 
 .stack-group-title {
@@ -819,8 +866,8 @@ section {
 .stack-chips li {
     font-size: 0.85rem;
     color: var(--text-secondary);
-    background: rgba(243, 244, 246, 0.04);
-    border: 1px solid rgba(243, 244, 246, 0.07);
+    background: var(--skills-slate);
+    border: 1px solid var(--skills-border);
     padding: 6px 12px;
     border-radius: 999px;
 }
@@ -830,13 +877,8 @@ section {
 .bg-backend { background: rgba(20, 184, 166, 0.15); color: #2dd4bf; }
 .bg-data { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
 .bg-arch { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
-.stack-dot.bg-ai { background: #f472b6; }
-.stack-dot.bg-frontend { background: #818cf8; }
-.stack-dot.bg-backend { background: #2dd4bf; }
-.stack-dot.bg-data { background: #fbbf24; }
-.stack-dot.bg-arch { background: #60a5fa; }
-.stack-dot.bg-fintech { background: #34d399; }
-.stack-dot.bg-devops { background: #fb923c; }
+.stack-dot { background: #8290aa; }
+.stack-dot.bg-devops { background: var(--skills-accent); }
 
 /* ==========================================================================
    PROJECTS SECTION
