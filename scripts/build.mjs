@@ -206,7 +206,7 @@ const latestDate = posts[0]?.updated || posts[0]?.date || TODAY;
     html = fill(html, 'latest-posts-grid', posts.slice(0, 3).map(R.renderBlogCard).join(''));
     html = html.replace(/(<span id="projects-total">)\d+(<\/span>)/, `$1${projects.length}$2`);
 
-    const description = 'Qurban Ali is an Engineering Team Lead and Senior Full-Stack Developer in Lahore, Pakistan, with 7+ years building AI (LLM, RAG), FinTech and SaaS products.';
+    const description = 'Qurban Ali is an Engineering Team Lead and Senior Full-Stack Developer in Lahore, Pakistan, with 7+ years building AI, FinTech and SaaS products, with hands-on DevOps experience in CI/CD, Docker and AWS.';
     html = applyHead(html, seoHead({
         title: 'Qurban Ali | Engineering Team Lead & Full-Stack AI Developer',
         description,
@@ -365,8 +365,8 @@ const blogShell = read('blog.html');
     html = html.replace(/(<p class="listing-count" id="blog-count"[^>]*>)(<\/p>)/,
         `$1Showing ${posts.length} of ${posts.length} articles$2`);
     html = applyHead(html, seoHead({
-        title: 'Blog: AI, LLM Search & Engineering Leadership | Qurban Ali',
-        description: 'Practical articles by Qurban Ali on Generative AI, GEO and LLM search, AI agents, MCP, LLM evals, FinTech and engineering leadership.',
+        title: 'Blog: Cybersecurity, DevOps & AI | Qurban Ali',
+        description: 'Practical articles by Qurban Ali on cybersecurity incidents and defenses, DevOps, generative AI, FinTech and engineering leadership.',
         url: '/blog',
         image: '/assets/og/og-blog.jpg',
         jsonld: [

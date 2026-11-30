@@ -1,5 +1,137 @@
 [
   {
+    "slug": "rabbitmq-oauth-management-security",
+    "title": "RabbitMQ OAuth2 Advisory: Protect the Management Plane",
+    "date": "2026-11-28",
+    "excerpt": "A patch and exposure-review checklist for RabbitMQ operators running OAuth2 sign-in.",
+    "tags": [
+      "Security",
+      "DevOps"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-rabbitmq-oauth-management-security.jpg",
+    "coverAlt": "An isolated message broker and guarded administration console",
+    "updated": "2026-11-30"
+  },
+  {
+    "slug": "rubygems-registry-upload-security",
+    "title": "RubyGems.org's Upload Fix: Treat Package Metadata as Untrusted",
+    "date": "2026-11-30",
+    "excerpt": "What registry operators can learn from a flaw in package metadata validation.",
+    "tags": [
+      "Security",
+      "Supply Chain"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-rubygems-registry-upload-security.jpg",
+    "coverAlt": "Red software parcels passing through a registry inspection station"
+  },
+  {
+    "slug": "erlang-tls-client-patch-checklist",
+    "title": "Erlang/OTP TLS Advisory: Patch the Runtime Behind Your Clients",
+    "date": "2026-11-25",
+    "excerpt": "Find embedded OTP runtimes and verify that the fix reaches running workloads.",
+    "tags": [
+      "Security",
+      "DevOps"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-erlang-tls-client-patch-checklist.jpg",
+    "coverAlt": "Two server racks connected through a shield and lock",
+    "updated": "2026-11-30"
+  },
+  {
+    "slug": "nodejs-november-runtime-security",
+    "title": "November Node.js Security Releases: Patch Every Running Runtime",
+    "date": "2026-11-14",
+    "excerpt": "A practical rollout plan for Node.js security updates across apps and build images.",
+    "tags": [
+      "Security",
+      "DevOps"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-nodejs-november-runtime-security.jpg",
+    "coverAlt": "A patched green runtime block moving through a staged deployment"
+  },
+  {
+    "slug": "calendar-invite-session-defense",
+    "title": "Calendar Invite Phishing: Protect Workspace Sessions",
+    "date": "2026-11-12",
+    "excerpt": "How to handle suspicious calendar invitations and contain stolen sign-in sessions.",
+    "tags": [
+      "Security",
+      "Identity"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-calendar-invite-session-defense.jpg",
+    "coverAlt": "A hardware security key shielding accounts from a phishing lure"
+  },
+  {
+    "slug": "aws-opensearch-snapshot-security",
+    "title": "Amazon OpenSearch Security Bulletin: Review Snapshot Permissions",
+    "date": "2026-11-24",
+    "excerpt": "How to verify your managed service patch and narrow access to snapshot administration.",
+    "tags": [
+      "Security",
+      "Cloud Security"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-aws-opensearch-snapshot-security.jpg",
+    "coverAlt": "A cloud credentials badge beside an illuminated audit trail"
+  },
+  {
+    "slug": "godfather-tech-android-banking-defense",
+    "title": "Godfather Tech: Responding to Android Banking Fraud",
+    "date": "2026-11-26",
+    "excerpt": "What mobile users and fraud teams can take from the Godfather Tech research.",
+    "tags": [
+      "Security",
+      "FinTech"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-godfather-tech-android-banking-defense.jpg",
+    "coverAlt": "An Android phone with a banking symbol inside a quarantine case"
+  },
+  {
+    "slug": "axios-npm-compromise-ci-response",
+    "title": "The Axios npm Compromise: How to Check Your Builds and Contain Exposure",
+    "date": "2026-11-03",
+    "excerpt": "The March 2026 Axios compromise shows how to trace affected builds, protect credentials and recover from a malicious dependency install.",
+    "tags": [
+      "Security",
+      "DevOps"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-axios-npm-compromise-ci-response.jpg",
+    "coverAlt": "A JavaScript package diverted into quarantine on a build conveyor"
+  },
+  {
+    "slug": "shai-hulud-npm-ci-secrets",
+    "title": "Shai-Hulud: What the npm Attacks Teach Us About CI/CD Secrets",
+    "date": "2026-11-05",
+    "excerpt": "Lessons from the Shai-Hulud campaign for isolating build jobs, limiting credential access and securing release workflows.",
+    "tags": [
+      "Security",
+      "DevOps"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-shai-hulud-npm-ci-secrets.jpg",
+    "coverAlt": "Isolated build and release environments separated by a locked shield"
+  },
+  {
+    "slug": "salesloft-drift-oauth-integration-security",
+    "title": "The Salesloft Drift Breach: How to Limit OAuth Integration Risk",
+    "date": "2026-11-08",
+    "excerpt": "How the Drift breach exposed CRM data and what teams can do to audit, monitor and revoke third-party access.",
+    "tags": [
+      "Security",
+      "Cloud Security"
+    ],
+    "readingTime": 2,
+    "cover": "/assets/blog/cover-salesloft-drift-oauth-integration-security.jpg",
+    "coverAlt": "A disconnected plug between an application and a cloud service"
+  },
+  {
     "slug": "ai-company-bankruptcy-chatbot-data-privacy",
     "title": "When an AI Company Goes Bust, Who Gets Your Chats? Lessons from Character.ai's Bankruptcy",
     "seoTitle": "AI Company Bankruptcy: Who Gets Your Chatbot Data?",
