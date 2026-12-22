@@ -14,7 +14,7 @@ Engineering Team Lead and Senior Full-Stack Developer (MERN, MEVN & LEMP) with o
 *   **Facebook**: [Qurban Ali](https://www.facebook.com/qurbanali.pro)
 *   **WhatsApp**: [+92 322 1436408](https://wa.me/923221436408)
 *   **GitHub**: [qurban-ali](https://github.com/qurban-ali/qurban-ali)
-*   **Website**: [qurban-ali](https://qurbanali-pro.vercel.app/)
+*   **Website**: [Qurban Ali’s portfolio](https://www.qurbanali.me/) · [Project case studies](https://www.qurbanali.me/projects) · [Cybersecurity, DevOps and AI articles](https://www.qurbanali.me/blog)
 *   **Book a Meeting**: [Schedule a Call via Google Calendar](https://calendar.app.google/znTqcTXv8akh1YGy7)
 
 ---

@@ -80,7 +80,7 @@ const PERSON = {
     url: `${SITE}/`,
     image: `${SITE}/assets/avatar-720.webp`,
     jobTitle: 'Engineering Team Lead & Senior Full-Stack Developer',
-    description: 'Engineering Team Lead and Senior Full-Stack Developer with 7+ years of experience building AI-powered platforms, FinTech systems and SaaS products.',
+    description: 'Engineering Team Lead and Senior Full-Stack Developer in Lahore, working across DevOps and cloud delivery, AI, FinTech and SaaS.',
     email: 'mailto:info@qurbanali.me',
     worksFor: { '@type': 'Organization', name: 'Friday Media Group Pakistan' },
     address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressRegion: 'Punjab', addressCountry: 'PK' },
@@ -192,9 +192,12 @@ const withScripts = (shell, extra = '') => shell.replace(
     `\n    <script src="/js/render.js" defer></script>\n    <script src="/js/site.js" defer></script>\n    <script src="/js/mascot.js" defer></script>\n    <script src="/js/network-bg.js" defer></script>${extra}$2`);
 
 const sitemap = [];
-const addToSitemap = (url, lastmod, priority, image) => sitemap.push({ url, lastmod, priority, image });
+const addToSitemap = (url, { lastmod, image } = {}) => sitemap.push({ url, lastmod, image });
 
-const latestDate = posts[0]?.updated || posts[0]?.date || TODAY;
+const latestPostDate = posts.reduce((latest, post) => {
+    const date = post.updated || post.date;
+    return !latest || date > latest ? date : latest;
+}, undefined);
 
 // --------------------------------------------------------------------------
 // Home page
@@ -206,9 +209,9 @@ const latestDate = posts[0]?.updated || posts[0]?.date || TODAY;
     html = fill(html, 'latest-posts-grid', posts.slice(0, 3).map(R.renderBlogCard).join(''));
     html = html.replace(/(<span id="projects-total">)\d+(<\/span>)/, `$1${projects.length}$2`);
 
-    const description = 'Qurban Ali is an Engineering Team Lead and Senior Full-Stack Developer in Lahore, Pakistan, with 7+ years building AI, FinTech and SaaS products, with hands-on DevOps experience in CI/CD, Docker and AWS.';
+    const description = 'Qurban Ali is an engineering team lead in Lahore. Explore his DevOps and cloud work with AWS, Docker and CI/CD, plus full-stack AI and FinTech projects.';
     html = applyHead(html, seoHead({
-        title: 'Qurban Ali | Engineering Team Lead & Full-Stack AI Developer',
+        title: 'Qurban Ali | Engineering Team Lead, DevOps & Full-Stack',
         description,
         url: '/',
         imageAlt: 'Qurban Ali, Engineering Team Lead and Senior Full-Stack Developer',
@@ -222,8 +225,7 @@ const latestDate = posts[0]?.updated || posts[0]?.date || TODAY;
                 name: 'Qurban Ali — Engineering Team Lead & Senior Full-Stack Developer',
                 description,
                 isPartOf: { '@id': WEBSITE_ID },
-                mainEntity: { '@id': PERSON_ID },
-                dateModified: latestDate
+                mainEntity: { '@id': PERSON_ID }
             },
             {
                 '@type': 'FAQPage',
@@ -235,7 +237,7 @@ const latestDate = posts[0]?.updated || posts[0]?.date || TODAY;
         ]
     }));
     write('index.html', html);
-    addToSitemap('/', latestDate, '1.0', DEFAULT_IMAGE);
+    addToSitemap('/', { image: DEFAULT_IMAGE });
 }
 
 // --------------------------------------------------------------------------
@@ -271,7 +273,7 @@ const shell = read('projects.html');
         ]
     }));
     write('projects.html', html);
-    addToSitemap('/projects', TODAY, '0.8', '/assets/og/og-projects.jpg');
+    addToSitemap('/projects', { image: '/assets/og/og-projects.jpg' });
 }
 
 for (const p of projects) {
@@ -324,7 +326,7 @@ ${related.length ? `
         ]
     }));
     write(`projects/${p.slug}.html`, html);
-    addToSitemap(url, TODAY, '0.7');
+    addToSitemap(url);
 }
 
 // --------------------------------------------------------------------------
@@ -394,7 +396,7 @@ const blogShell = read('blog.html');
         ]
     }));
     write('blog.html', html);
-    addToSitemap('/blog', latestDate, '0.8', '/assets/og/og-blog.jpg');
+    addToSitemap('/blog', { lastmod: latestPostDate, image: '/assets/og/og-blog.jpg' });
 }
 
 const fullTextForLlms = [];
@@ -506,7 +508,7 @@ ${related.length ? `
         ]
     }));
     write(`blog/${post.slug}.html`, html);
-    addToSitemap(url, modified, '0.7', post.cover);
+    addToSitemap(url, { lastmod: modified, image: post.cover });
     fullTextForLlms.push(`# ${post.title}\n\nURL: ${abs(url)}\nPublished: ${post.date}${modified !== post.date ? ` (updated ${modified})` : ''}\nAuthor: Qurban Ali\nTags: ${post.tags.join(', ')}\n\n${md.trim()}\n`);
 }
 
@@ -602,7 +604,7 @@ ${related.length ? `
         ]
     }));
     write('sitemap.html', html);
-    addToSitemap('/sitemap', TODAY, '0.3');
+    addToSitemap('/sitemap');
 }
 
 // --------------------------------------------------------------------------
@@ -638,10 +640,9 @@ ${related.length ? `
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemap.map(s => `  <url>
-    <loc>${abs(s.url)}</loc>
-    <lastmod>${s.lastmod}</lastmod>
-    <priority>${s.priority}</priority>${s.image ? `
-    <image:image><image:loc>${abs(s.image)}</image:loc></image:image>` : ''}
+    <loc>${esc(abs(s.url))}</loc>${s.lastmod ? `
+    <lastmod>${esc(s.lastmod)}</lastmod>` : ''}${s.image ? `
+    <image:image><image:loc>${esc(abs(s.image))}</image:loc></image:image>` : ''}
   </url>`).join('\n')}
 </urlset>
 `);
@@ -652,10 +653,10 @@ write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>Qurban Ali — Blog</title>
     <link>${SITE}/blog</link>
-    <description>Notes on AI, software architecture and engineering leadership.</description>
+    <description>Practical articles on cybersecurity, DevOps, AI and engineering leadership.</description>
     <language>en</language>
-    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>${rfc822(latestDate)}</lastBuildDate>
+    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>${latestPostDate ? `
+    <lastBuildDate>${rfc822(latestPostDate)}</lastBuildDate>` : ''}
 ${posts.map(p => `    <item>
       <title>${esc(p.title)}</title>
       <link>${abs(R.postUrl(p))}</link>
